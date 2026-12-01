@@ -3,27 +3,42 @@ API de Chamados de Suporte
 Estudante: Jefferson da Rocha Teodoro
 
 Objetivo
-Criar a estrutura inicial de uma API de chamados de suporte utilizando Python e Flask, com o ambiente virtual e as dependências gerenciados pelo uv.
+API em Python com Flask, gerenciada com uv, para cadastro, listagem e consulta de chamados de suporte armazenados em memória.
 
 Instalação das Dependências
-Com o uv instalado no ambiente, execute o comando abaixo na raiz do projeto para sincronizar as dependências:
+Com o uv instalado no ambiente, execute:
 
 uv sync --locked
 
 Como Executar
-Para iniciar o servidor Flask (localmente ou no GitHub Codespaces), execute:
+Para iniciar o servidor localmente ou no GitHub Codespaces:
 
 uv run flask --app app run --host=0.0.0.0 --port=5000
 
-Acesso à Rota Inicial e Resposta Esperada
-Com a aplicação em execução, acesse http://localhost:5000/ pelo navegador ou realize uma requisição GET pelo terminal:
+Endpoints Disponíveis
+- GET / : verifica o funcionamento da API (retorna 200).
+- POST /chamados : cadastra um novo chamado em memória com id único e status inicial "aberto" (retorna 201).
+- GET /chamados : lista todos os chamados cadastrados ou retorna [] caso não haja registros (retorna 200).
+- GET /chamados/{id} : consulta um chamado pelo identificador (retorna 200 ou 404 se não encontrado).
 
-curl -i http://localhost:5000/
+Exemplo de Cadastro (POST /chamados)
+Requisição via terminal:
 
-Resposta esperada:
-- Código HTTP: 200 OK
-- Cabeçalho: Content-Type: application/json
-- Corpo (JSON):
+curl -i -X POST http://localhost:5000/chamados \
+  -H "Content-Type: application/json" \
+  -d '{
+    "titulo": "Impressora sem conexão",
+    "descricao": "A impressora do laboratório não aparece na rede.",
+    "solicitante": "Ana",
+    "prioridade": "media"
+  }'
+
+Resposta esperada (HTTP 201):
 {
-  "mensagem": "API de chamados em funcionamento"
+  "id": 1,
+  "titulo": "Impressora sem conexão",
+  "descricao": "A impressora do laboratório não aparece na rede.",
+  "solicitante": "Ana",
+  "prioridade": "media",
+  "status": "aberto"
 }
